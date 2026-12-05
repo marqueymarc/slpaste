@@ -6,7 +6,8 @@ cd "$ROOT"
 
 echo "Building universal release binary (arm64 + x86_64)..."
 swift build -c release --arch arm64 --arch x86_64
-BIN=".build/apple/Products/Release/slpaste"
+BIN_DIR="$(swift build --show-bin-path -c release --arch arm64 --arch x86_64)"
+BIN="$BIN_DIR/slpaste"
 
 if [ -f "$BIN" ]; then
     echo "✅ Built universal binary at $BIN"

@@ -52,11 +52,10 @@ cleanup() {
 trap cleanup EXIT
 
 osascript -e "
-tell application \"TextEdit\"
-    activate
-    make new document with properties {text:\"$TOKEN\"}
-end tell
-delay 0.4
+tell application \"TextEdit\" to activate
+delay 0.5
+tell application \"TextEdit\" to make new document with properties {text:\"$TOKEN\"}
+delay 0.5
 tell application \"System Events\" to tell process \"TextEdit\" to keystroke \"a\" using command down
 delay 0.3
 "
@@ -87,7 +86,7 @@ run_case "TextEdit (Cmd+C fallback, --no-ax)" --target=current --no-ax || FAILUR
 run_case "TextEdit (auto, non-TTY)" || FAILURES=$((FAILURES+1))
 
 if pgrep -x "Raycast" >/dev/null 2>&1; then
-    osascript -e 'tell application "Raycast" to activate' -e 'delay 0.4' >/dev/null 2>&1 || true
+    osascript -e 'tell application "TextEdit" to activate' -e 'delay 0.2' -e 'tell application "Raycast" to activate' -e 'delay 0.4' >/dev/null 2>&1 || true
     run_case "Raycast overlay -> TextEdit (AX)" || FAILURES=$((FAILURES+1))
 
     osascript -e 'tell application "TextEdit" to activate' -e 'delay 0.2' -e 'tell application "Raycast" to activate' -e 'delay 0.4' >/dev/null 2>&1 || true

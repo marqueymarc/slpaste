@@ -17,10 +17,16 @@ macOS has `pbpaste` for the clipboard, but no built-in CLI for reading *currentl
 
 ## Installation
 
+### Homebrew (Recommended)
+
+```bash
+brew install marqueymarc/tap/slpaste
+```
+
 ### Build from Source (macOS 13+)
 
 ```bash
-git clone https://github.com/<your-username>/slpaste.git
+git clone https://github.com/marqueymarc/slpaste.git
 cd slpaste
 swift build -c release
 cp .build/release/slpaste /usr/local/bin/slpaste
@@ -95,6 +101,16 @@ swift test
 # Live macOS app-framework compatibility matrix (requires Accessibility permission)
 ./scripts/test-matrix.sh
 ```
+
+### Verified Live Matrix (macOS 27.2.1, arm64)
+
+| Scenario | Result | Clipboard Preserved | Latency |
+|---|---|---|---|
+| TextEdit (AX-only, direct) | ✅ PASS | ✅ Yes | 76 ms |
+| TextEdit (Cmd+C fallback, `--no-ax`) | ✅ PASS | ✅ Yes | 297 ms |
+| TextEdit (`auto`, non-TTY) | ✅ PASS | ✅ Yes | 82 ms |
+| Raycast overlay → TextEdit (AX) | ✅ PASS | ✅ Yes | 1010 ms |
+| Raycast overlay → TextEdit (Cmd+C fallback) | ✅ PASS | ✅ Yes | 1207 ms |
 
 ## License
 
